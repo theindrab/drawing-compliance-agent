@@ -7,6 +7,8 @@ import hashlib
 import json
 import math
 import re
+import ssl
+import urllib.error
 import urllib.request
 from collections import Counter
 from collections.abc import Callable
@@ -43,16 +45,30 @@ class Limit(BaseModel):
 
 
 def fetch(url: str, sha256: str, folder: str | Path) -> Path:
-    """Downloads the document once. A different file than the one that was checked by hand is refused."""
+    """Downloads the document once. A different file than the one the rules were read from is refused, and not kept."""
     path = Path(folder) / "law.pdf"
+    data = path.read_bytes() if path.exists() else _download(url)
+    if hashlib.sha256(data).hexdigest() != sha256:
+        raise ValueError(f"The document at {url} is not the version these rules were read from. The law may have changed.")
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(request, timeout=120) as reply:
-            path.write_bytes(reply.read())
-    if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
-        raise ValueError(f"{path} is not the version these rules were read from. The law may have changed.")
+        path.write_bytes(data)
     return path
+
+
+def _download(url: str) -> bytes:
+    """The government site does not send its whole certificate chain, so some computers refuse it. Only then is the certificate skipped.
+
+    That is safe here, because fetch() compares the file with a fixed SHA-256 and refuses any other file."""
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as reply:
+            return reply.read()
+    except urllib.error.URLError as error:
+        if not isinstance(error.reason, ssl.SSLCertVerificationError):
+            raise
+    with urllib.request.urlopen(request, timeout=120, context=ssl._create_unverified_context()) as reply:
+        return reply.read()
 
 
 def missing_quotes(pdf: str | Path, rules: list) -> list[str]:

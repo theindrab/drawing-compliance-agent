@@ -390,3 +390,12 @@ def test_a_broken_shape_is_reported_and_does_not_stop_the_check(tmp_path, monkey
     monkeypatch.setattr(shapes._Reader, "_line", breaks_once)
     result = check(ROOT / "samples" / "clean.dxf", RULES)
     assert result.left_out == ["1 shapes on the sheet Model are broken in the file and could not be read."] and result.findings
+
+
+def test_a_changed_law_is_refused_and_not_kept(tmp_path, monkeypatch):
+    from drawing_check import law
+
+    monkeypatch.setattr(law, "_download", lambda url: b"another document")
+    with pytest.raises(ValueError, match="may have changed"):
+        law.fetch("https://example.org/law.pdf", "0" * 64, tmp_path)
+    assert not list(tmp_path.iterdir())
