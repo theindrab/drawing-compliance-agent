@@ -1,0 +1,38 @@
+# Limits from the official document named in questions.yaml. Found with "python -m drawing_check find", then compared with the page.
+# No architect or official has confirmed them.
+# page: the page of the PDF file. The number printed on the paper is one lower.
+# quotes: the exact words. "python -m drawing_check verify" checks that each one is really on that page.
+# These are for a low rise house on its own plot, with a dwelling unit above 50 sq.m.
+- id: SETBACK
+  clause: Annexure, minimum setbacks for residential plots
+  page: 154
+  check: setbacks
+  text: The free space around the house depends on the size of the plot.
+  quotes: ["The minimum setbacks shall be as given in the following table", "Front Rear Side(1) Side(2)"]
+  table:
+    - {up_to: 100, front: 0, rear: 0, side1: 0, side2: 0, quote: "1 Below 100 0 0 0 0"}
+    - {up_to: 250, front: 3, rear: 0, side1: 0, side2: 0, quote: "2 Above 100 and up to 250 3 0 0 0"}
+    - {up_to: 500, front: 3, rear: 3, side1: 3, side2: 0, quote: "3 Above 250 and up to 500 3 3 3 0"}
+    - {up_to: 2000, front: 6, rear: 3, side1: 3, side2: 3, quote: "4 Above 500 and up to 2000 6 3 3 3"}
+    - {up_to: 10000, front: 9, rear: 6, side1: 6, side2: 6, quote: "5 Above 2000 and up to 10000 9 6 6 6"}
+    - {up_to: 1000000, front: 15, rear: 9, side1: 9, side2: 9, quote: "6 Above 10000 15 9 9 9"}
+- {id: ROOM-AREA, clause: "7.1.3, Table 7.1, row 1", page: 54, check: room_area, min: 9.5, second: 7.5, unit: m2, text: "A habitable room is at least 9.5 sq.m. If there are two, the second may be 7.5 sq.m.", quotes: ["Area 9.5sq.m", "If there are two rooms the Second room shall be min. 7.5sqm."]}
+- {id: ROOM-WIDTH, clause: "7.1.3, Table 7.1, row 1", page: 54, check: room_width, min: 2.4, unit: m, text: A habitable room is at least 2.4 m wide., quotes: ["Width 2.4m"]}
+- {id: KITCHEN-AREA, clause: "7.1.3, Table 7.1, row 2", page: 54, check: kitchen_area, min: 4.5, unit: m2, text: A kitchen is at least 4.5 sq.m., quotes: ["Area 4.5 sq.m"]}
+- {id: KITCHEN-WIDTH, clause: "7.1.3, Table 7.1, row 2", page: 54, check: kitchen_width, min: 1.5, unit: m, text: A kitchen is at least 1.5 m wide., quotes: ["Width 1.5 m"]}
+- {id: PANTRY-AREA, clause: "7.1.3, Table 7.1, row 3", page: 54, check: pantry_area, min: 3.0, unit: m2, text: A pantry is at least 3.0 sq.m., quotes: ["Area 3.0 sq.m"]}
+- {id: PANTRY-WIDTH, clause: "7.1.3, Table 7.1, row 3", page: 54, check: pantry_width, min: 1.4, unit: m, text: A pantry is at least 1.4 m wide., quotes: ["Width 1.4mt"]}
+- {id: BATH-AREA, clause: "7.1.3, Table 7.1, row 4", page: 54, check: bath_area, min: 1.8, unit: m2, text: A bathroom is at least 1.8 sq.m., quotes: ["Area 1.8 sq.m"]}
+- {id: BATH-WIDTH, clause: "7.1.3, Table 7.1, row 4", page: 54, check: bath_width, min: 1.2, unit: m, text: A bathroom is at least 1.2 m wide., quotes: ["Width 1.2 m"]}
+- {id: WC-AREA, clause: "7.1.3, Table 7.1, row 5", page: 54, check: wc_area, min: 1.2, unit: m2, text: A W.C. is at least 1.2 sq.m., quotes: ["Area 1.2 Sq.m"]}
+- {id: WC-WIDTH, clause: "7.1.3, Table 7.1, row 5", page: 54, check: wc_width, min: 0.9, unit: m, text: A W.C. is at least 0.9 m wide., quotes: ["Width 0.9 m"]}
+- {id: BATH-WC-AREA, clause: "7.1.3, Table 7.1, row 6", page: 54, check: bath_wc_area, min: 2.8, unit: m2, text: A bathroom with a W.C. in it is at least 2.8 sq.m., quotes: ["Area 2.80sq.m"]}
+- {id: BATH-WC-WIDTH, clause: "7.1.3, Table 7.1, row 6", page: 54, check: bath_wc_width, min: 1.2, unit: m, text: A bathroom with a W.C. in it is at least 1.2 m wide., quotes: ["Width 1.20m"]}
+- {id: GARAGE-AREA, clause: "7.1.3, Table 7.1, row 9", page: 55, check: garage_area, min: 14.5, unit: m2, text: A garage is at least 14.5 sq.m., quotes: ["Area 14.50sq.m"]}
+- {id: GARAGE-WIDTH, clause: "7.1.3, Table 7.1, row 9", page: 55, check: garage_width, min: 2.7, unit: m, text: A garage is at least 2.7 m wide., quotes: ["Width 2.70 m"]}
+- {id: PASSAGE-WIDTH, clause: "7.1.3, Table 7.1, row 10", page: 55, check: passage_width, min: 1.0, unit: m, text: A passage in a low rise house is at least 1.0 m wide., quotes: ["Width 1.0* m"]}
+- {id: DOOR-WIDTH, clause: "7.1.3, Table 7.1, row 11", page: 55, check: door_width, min: 0.9, second: 0.75, unit: m, text: "A door is at least 0.9 m wide for a habitable room, and 0.75 m for a kitchen or bath.", quotes: ["Width 0.9 m", "Width 0.75m"]}
+- {id: STAIR-WIDTH, clause: "7.1.3, Table 7.1, row 12", page: 55, check: stair_width, min: 1.0, unit: m, text: A staircase in a low rise house is at least 1.0 m wide., quotes: ["12. Staircases(low rise) Width 0.9m Width 1.0* m"]}
+- {id: WINDOW-AREA, clause: "7.20.2", page: 67, check: openings, min: 10, text: "The windows of a habitable room or a kitchen are together at least one tenth of its floor. Doors do not count.", quotes: ["excluding doors shall not be less than 1/10 of the floor area"]}
+- {id: ROOM-USE, clause: "2.0.4 (h)(i)", page: 22, check: room_name, text: The plan shows the use of every part of the building., quotes: ["indicating the use or occupancy of all parts of the building"], question: "Is the name of a room, such as KITCHEN, written inside this room? A size or a number is not a name."}
+- {id: NORTH, clause: "2.0.4 (f)(ii)", page: 22, check: north, text: The site plan shows the direction of North., quotes: ["the site plan shall show the direction of North point"], question: "Is there a north sign on this page: an arrow together with the letter N?"}

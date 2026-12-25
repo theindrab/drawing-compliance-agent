@@ -1,0 +1,42 @@
+# Questions about the Delhi bye-laws, with the answer read by hand from the PDF. page is the page of the file.
+# value: null means the document gives no number for it, so the right answer is "not found".
+dev:
+  - {ask: minimum area of a habitable room, unit: m2, value: 9.5, page: 54}
+  - {ask: minimum width of a kitchen, unit: m, value: 1.5, page: 54}
+  - {ask: minimum width of a staircase in a low rise residential building, unit: m, value: 1.0, page: 55}
+  - {ask: minimum height of a parapet wall on a roof terrace, unit: m, value: 1.0, page: 67}
+  - {ask: minimum front setback for a residential plot of 200 sq.m, unit: m, value: 3, page: 154}
+  - {ask: minimum depth of a swimming pool, unit: m, value: null}
+test:
+  - {ask: "minimum area of the second habitable room, if there are two rooms", unit: m2, value: 7.5, page: 54}
+  - {ask: minimum width of a habitable room, unit: m, value: 2.4, page: 54}
+  - {ask: minimum area of a kitchen, unit: m2, value: 4.5, page: 54}
+  - {ask: minimum area of a bathroom, unit: m2, value: 1.8, page: 54}
+  - {ask: minimum width of a bathroom, unit: m, value: 1.2, page: 54}
+  - {ask: minimum width of a doorway of a habitable room, unit: m, value: 0.9, page: 55}
+  - {ask: "minimum width of a doorway of a kitchen, bath or W.C.", unit: m, value: 0.75, page: 55}
+  - {ask: minimum width of the treads of an internal staircase in a low rise residential building, unit: m, value: 0.25, page: 61}
+  - {ask: maximum height of a riser in a low rise residential building, unit: m, value: 0.15, page: 61}
+  - {ask: minimum headroom under the landing of a staircase, unit: m, value: 2.2, page: 61}
+  - {ask: minimum width of an office room or shop, unit: m, value: 2.4, page: 57}
+  - {ask: maximum height between a loft and the ceiling, unit: m, value: 1.75, page: 57}
+  - {ask: minimum width of a garage, unit: m, value: 2.7, page: 55}
+  - {ask: minimum width of a fire escape staircase, unit: m, value: 1.5, page: 87}
+  - {ask: minimum front setback for a residential plot of 1200 sq.m, unit: m, value: 6, page: 154}
+  - {ask: minimum rear setback for a residential plot of 400 sq.m, unit: m, value: 3, page: 154}
+  - {ask: minimum thickness of an outside wall, unit: m, value: null}
+  - {ask: minimum distance between two trees on the plot, unit: m, value: null}
+# Written after the last change to the reader, about parts of the document that were not used before.
+final:
+  - {ask: minimum area of a pantry, unit: m2, value: 3.0, page: 54}
+  - {ask: minimum width of a W.C., unit: m, value: 0.9, page: 54}
+  - {ask: minimum area of a combined bath and W.C., unit: m2, value: 2.8, page: 54}
+  - {ask: minimum clear headway under a beam, unit: m, value: 2.4, page: 55}
+  - {ask: maximum width of a balcony in residential plotted development, unit: m, value: 1.5, page: 56}
+  - {ask: maximum height of the front boundary wall that may be solid, unit: m, value: 1.5, page: 57}
+  - {ask: maximum height of the side and back boundary walls, unit: m, value: 2.4, page: 57}
+  - {ask: minimum clear internal width of a lift for a wheelchair user, unit: m, value: 1.5, page: 111}
+  - {ask: maximum height of a building in a low density residential area, unit: m, value: 12, page: 158}
+  - {ask: minimum side 1 setback for a residential plot of 3000 sq.m, unit: m, value: 6, page: 154}
+  - {ask: minimum depth of the foundation, unit: m, value: null}
+  - {ask: minimum height of a kitchen worktop, unit: m, value: null}

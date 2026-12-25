@@ -1,0 +1,20 @@
+# Plans for the vision model. dev: used while writing the questions. test: only used for the final score.
+# north letter, plain and none, and names that are empty or only a size, all break a rule.
+dev:
+  - {}
+  - {arrow: none, north: none, names: ["", BEDROOM]}
+  - {arrow: open, north: letter, names: [LIVING, ""]}
+  - {arrow: word, north: plain, names: [LIVING, "3.8 x 3.9"]}
+  - {arrow: open, flat_stair: true, names: [KITCHEN, STUDY]}
+  - {arrow: none, flat_stair: true, north: none, names: ["6.0 x 4.0", BATH]}
+test:
+  - {arrow: open, names: [DINING, GUEST ROOM]}
+  - {arrow: word, flat_stair: true, north: none, names: [OFFICE, "12.5"]}
+  - {arrow: line, flat_stair: true, north: letter, names: ["", STORE], stair: 1500}
+  - {arrow: none, north: arrow, names: [HALL, PRAYER ROOM], stair: 1600}
+  - {arrow: line, north: plain, names: ["24 sq m", ""], side: 2500}
+  - {arrow: none, flat_stair: true, north: arrow, names: [LOUNGE, NURSERY], front: 5000}
+  - {arrow: open, flat_stair: true, north: none, names: [WORKSHOP, "4.0 x 3.9"], side: 3000}
+  - {arrow: word, north: arrow, names: ["", KIDS ROOM]}
+  - {arrow: line, north: letter, names: [LIBRARY, UTILITY], stair: 1800}
+  - {arrow: none, north: plain, names: [PANTRY, ""], side: 2000}

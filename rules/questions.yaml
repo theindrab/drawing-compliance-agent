@@ -1,0 +1,17 @@
+# What the checker needs to know from the law. The answers are looked up, never typed here.
+document:
+  name: Unified Building Bye-Laws for Delhi 2016 (compendium with changes up to 12 February 2020)
+  url: https://dda.gov.in/sites/default/files/public-notice/COMPENDIUM_OF_UBBL_201605082020.pdf
+  sha256: 6d077c625d3e05783da3b2d2c68ba372796a2c8bb663f485c4e73eb2ea019c6d
+building: a low rise house on its own plot (residential plotted development), with a dwelling unit above 50 sq.m
+questions:
+  - {id: ROOM-AREA, unit: m2, ask: minimum area of a habitable room}
+  - {id: SECOND-ROOM, unit: m2, ask: "minimum area of the second habitable room, if there are two rooms"}
+  - {id: ROOM-WIDTH, unit: m, ask: minimum width of a habitable room}
+  - {id: KITCHEN-AREA, unit: m2, ask: minimum area of a kitchen}
+  - {id: KITCHEN-WIDTH, unit: m, ask: minimum width of a kitchen}
+  - {id: BATH-AREA, unit: m2, ask: minimum area of a bathroom}
+  - {id: BATH-WIDTH, unit: m, ask: minimum width of a bathroom}
+  - {id: DOOR-WIDTH, unit: m, ask: minimum width of a doorway of a habitable room}
+  - {id: SMALL-DOOR, unit: m, ask: "minimum width of a doorway of a kitchen, bath or W.C."}
+  - {id: STAIR-WIDTH, unit: m, ask: minimum width of a staircase in a low rise residential building}

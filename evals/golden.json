@@ -1,0 +1,17 @@
+{
+  "clean": {"fail": [], "cannot_tell": ["WINDOW-AREA"]},
+  "exactly-on-the-limit": {"fail": [], "cannot_tell": ["WINDOW-AREA"]},
+  "front-too-close": {"fail": ["SETBACK"], "cannot_tell": ["WINDOW-AREA"]},
+  "front-short-by-1cm": {"fail": ["SETBACK"], "cannot_tell": ["WINDOW-AREA"]},
+  "bigger-plot": {"fail": [], "cannot_tell": ["WINDOW-AREA"]},
+  "bigger-plot-rear-too-close": {"fail": ["SETBACK"], "cannot_tell": ["WINDOW-AREA"]},
+  "narrow-stair": {"fail": ["STAIR-WIDTH"], "cannot_tell": ["WINDOW-AREA"]},
+  "narrow-living-door": {"fail": ["DOOR-WIDTH"], "cannot_tell": ["WINDOW-AREA"]},
+  "small-bedroom": {"fail": ["ROOM-AREA", "ROOM-WIDTH"], "cannot_tell": ["WINDOW-AREA"]},
+  "small-kitchen": {"fail": ["KITCHEN-AREA", "KITCHEN-WIDTH"], "cannot_tell": ["WINDOW-AREA"]},
+  "two-mistakes": {"fail": ["SETBACK", "STAIR-WIDTH"], "cannot_tell": ["WINDOW-AREA"]},
+  "no-units": {"fail": [], "cannot_tell": ["BATH-AREA", "BATH-WC-AREA", "BATH-WC-WIDTH", "BATH-WIDTH", "DOOR-WIDTH", "GARAGE-AREA", "GARAGE-WIDTH", "KITCHEN-AREA", "KITCHEN-WIDTH", "PANTRY-AREA", "PANTRY-WIDTH", "PASSAGE-WIDTH", "ROOM-AREA", "ROOM-WIDTH", "SETBACK", "STAIR-WIDTH", "WC-AREA", "WC-WIDTH", "WINDOW-AREA"]},
+  "room-without-name": {"fail": [], "cannot_tell": ["DOOR-WIDTH", "ROOM-AREA", "ROOM-WIDTH", "WINDOW-AREA"]},
+  "stairs-not-labelled": {"fail": [], "cannot_tell": ["STAIR-WIDTH", "WINDOW-AREA"]},
+  "l-shaped-building": {"fail": [], "cannot_tell": ["WINDOW-AREA"]}
+}
