@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Drawing Compliance Agent: architecture</title><!-- The source of architecture.webp: open it in a browser, 960 pixels wide, and take a picture. --><style>*{box-sizing:border-box;margin:0}body{width:960px;padding:34px 36px;background:#060607;color:#ece7da;font:16.5px/1.4 'Segoe UI',system-ui,sans-serif}
+h2{font-size:17px;font-weight:600;color:#f3e5ab;margin:0 0 14px}h2:not(:first-child){margin-top:34px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 142px 262px;align-items:center;position:relative;margin-bottom:26px}
+.row:not(.last)::after{content:"";position:absolute;left:calc((100% - 404px)/2);bottom:-20px;border:7px solid transparent;border-bottom:0;border-top:9px solid #d4af37}
+.box{padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:#121216}
+.main{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:66px}
+.box{text-wrap:balance}.box b{display:block;color:#fff;font-weight:600}.box span{color:#b9b4a6;font-size:15px}
+.tag{flex:none;padding:2px 12px;border:1px solid rgba(255,255,255,.25);border-radius:99px;font-style:normal;font-size:14px;color:#b9b4a6}
+.AI .tag{border-color:#d4af37;background:#d4af37;color:#141006;font-weight:600}.AI{border-color:#d4af37;background:#1d1808}
+.Person .tag{border-color:#7fb2f5;color:#7fb2f5}
+.end{border:2px solid #d4af37;background:#1d1808}
+.way{position:relative;text-align:center;font-size:14.5px;color:#f3e5ab;padding-bottom:26px;line-height:1.25}
+.way::before{content:"";position:absolute;left:10px;right:16px;bottom:13px;border-top:2px solid var(--c,#8d8879)}
+.way::after{content:"";position:absolute;right:9px;bottom:8px;border:6px solid transparent;border-right:0;border-left:9px solid var(--c,#8d8879)}
+.way.in::before{left:16px;right:10px}.way.in::after{right:auto;left:9px;border:6px solid transparent;border-left:0;border-right:9px solid #8d8879}
+.stop{border-color:#ff6b5e}.stop b{color:#ff8a80}</style><body>
+<h2>Read the drawing</h2>
+<div class="row "><div class="box main Code "><div><b>Read the lines, doors and words</b><span>with their real sizes</span></div><i class="tag">Code</i></div><div class="way in" style="">the file</div><div class="box "><b>CAD file or PDF</b><span>For a PDF, the scale comes from the sizes written on it</span></div></div>
+<div class="row "><div class="box main Code "><div><b>Find each floor and its name</b><span>many floors can be on one sheet</span></div><i class="tag">Code</i></div><div class="way " style="">not a floor plan</div><div class="box "><b>Left out</b><span>Sections and tables are listed in the report</span></div></div>
+<div class="row last"><div class="box main Code "><div><b>Find each room</b><span>fill it from its name until it meets the walls</span></div><i class="tag">Code</i></div></div>
+<h2>Check it against the law</h2>
+<div class="row "><div class="box main Code "><div><b>Measure</b><span>rooms, doors, stairs, windows and setbacks</span></div><i class="tag">Code</i></div><div class="way in" style="">the limits</div><div class="box "><b>21 rules</b><span>From the official PDF, each with its page and exact words</span></div></div>
+<div class="row "><div class="box main AI "><div><b>Look at what code cannot measure</b><span>a room without a name, and the north sign</span></div><i class="tag">AI</i></div><div class="way in" style="">the model</div><div class="box "><b>Runs on your computer</b><span>It answers yes, no or not sure</span></div></div>
+<div class="row "><div class="box main Code "><div><b>Decide</b><span>pass, fail or cannot tell</span></div><i class="tag">Code</i></div><div class="way " style="">not clear</div><div class="box "><b>Could not be checked</b><span>It is shown, never hidden</span></div></div>
+<div class="row last"><div class="box main Code end"><div><b>Marked floors and a PDF report</b><span>each issue with its place, size and law</span></div><i class="tag">Code</i></div></div>
+</body></html>

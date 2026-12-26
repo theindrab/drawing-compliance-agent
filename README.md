@@ -32,20 +32,7 @@ It also writes a PDF report, with one part for each floor and a picture of each 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    CAD["CAD file<br/>DXF or DWG"] --> SHAPES["Lines, doors and words"]
-    PDF["PDF"] --> SCALE["Work out the scale<br/>from the written sizes"] --> SHAPES
-    SHAPES --> FLOORS["Find each floor<br/>and its name"]
-    FLOORS --> ROOMS["Fill each room from its name<br/>until it meets the walls"]
-    ROOMS --> MEASURE["Measure rooms, doors,<br/>stairs, windows, setbacks"]
-    LAW["Official bye-laws<br/>222-page PDF"] --> RULES[("21 rules<br/>page and exact words")]
-    RULES --> MEASURE
-    ROOMS -- "a room without a name,<br/>the north sign" --> LOOK["Local vision model<br/>yes, no or not sure"]
-    MEASURE --> RESULT{"Pass, fail<br/>or cannot tell"}
-    LOOK --> RESULT
-    RESULT --> REPORT["Marked floors<br/>and PDF report"]
-```
+![How it works, step by step. Code reads the lines, doors and words of a CAD file or PDF, finds each floor, and finds each room. Then code measures and compares with 21 rules from the official PDF. A vision model on the same computer looks at what code cannot measure. Code decides pass, fail or cannot tell, and writes the marked floors and a PDF report.](docs/architecture.webp)
 
 | File | What it does |
 |---|---|
