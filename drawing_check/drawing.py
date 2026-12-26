@@ -52,6 +52,12 @@ class Page:
 class Drawing:
     pages: list[Page]
     left_out: list[str] = field(default_factory=list)
+    lines: int = 0  # how much was read
+    words: int = 0
+
+    def count(self, shapes) -> None:
+        self.lines += sum(len(s) for s in shapes.lines.values()) + len(shapes.arcs)
+        self.words += len(shapes.texts)
 
 
 def open_drawing(path: str | Path) -> Drawing:
@@ -129,6 +135,7 @@ def _from_cad(doc) -> Drawing:
             shapes = read_shapes(layout)
         except TooBig as error:
             raise ValueError(str(error)) from None
+        drawing.count(shapes)
         if shapes.unread:
             drawing.left_out.append(f"{shapes.unread} shapes on the sheet {layout.name} are broken in the file and could not be read.")
         try:
@@ -229,6 +236,7 @@ def _from_pdf(path: Path) -> Drawing:
             sharp, high = MAX_SIDE / max(sheet.get_size()), sheet.get_height()
             whole = sheet.render(scale=sharp).to_pil().convert("RGB")
             shapes, from_picture = pdf.read_page(sheet)
+            drawing.count(shapes)
             read = "The words were read from the picture, so a number can be misread. " if from_picture else ""
             try:
                 scale, note = pdf.find_scale(shapes)

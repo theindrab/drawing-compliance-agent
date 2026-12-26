@@ -6,13 +6,13 @@ import pytest
 from PIL import Image
 from pydantic import ValidationError
 
-from drawing_check import grid
-from drawing_check.check import check, save
+from drawing_check import cards, grid
+from drawing_check.check import Result, check, save
 from drawing_check.drawing import Page, open_drawing
 from drawing_check.law import Passage, Search, _headings, _row, find_limit, missing_quotes
 from drawing_check.look import look
 from drawing_check.measure import measure
-from drawing_check.models import Rule, load_rules
+from drawing_check.models import Finding, Rule, load_rules
 from drawing_check.plans import Plan
 from drawing_check.rooms import Door, Room
 from drawing_check.shapes import read_shapes
@@ -399,3 +399,39 @@ def test_a_changed_law_is_refused_and_not_kept(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="may have changed"):
         law.fetch("https://example.org/law.pdf", "0" * 64, tmp_path)
     assert not list(tmp_path.iterdir())
+
+
+# ---------- the web page ----------
+
+
+def test_words_from_a_drawing_cannot_change_the_page():
+    evil = "<img src=x onerror=alert(1)>"
+    f = Finding(rule_id="ROOM-WIDTH", status="fail", note=evil, page=evil, what=evil, value=2.0, need=2.4, unit="m", number=1)
+    rule = next(r for r in RULES if r.id == "ROOM-WIDTH")
+    result = Result([f], {evil: PAGE}, {}, faults=[f.model_copy(update={"rule_id": "OPEN-OUTLINE"})])
+    page = cards.alert(f, rule, None) + cards.fault(result.faults[0], None) + cards.summary(evil, True, result)
+    assert "<img" not in page + cards.lines([("ROOM-WIDTH", f)], "fail") + cards.matrix(result, RULES)
+
+
+def test_an_alert_shows_the_size_the_limit_and_the_words_of_the_law():
+    result = check(ROOT / "samples" / "two-floors.dxf", RULES)
+    i, f = next((i, f) for i, f in enumerate(result.findings) if f.rule_id == "DOOR-WIDTH" and f.status == "fail")
+    card = cards.alert(f, next(r for r in RULES if r.id == f.rule_id), result.crops[i])
+    for words in ("Toilet door is too narrow", "0.70 m", "needs 0.75 m", "0.05 m short (7%)", "Width 0.75m", "page 55", "data:image/jpeg"):
+        assert words in card
+
+
+def test_issues_and_drawing_mistakes_are_numbered_per_floor():
+    result = check(ROOT / "samples" / "three-floors-no-road.dxf", RULES)
+    for floor in result.marked:
+        numbers = [f.number for f in result.findings + result.faults if f.page == floor and f.number]
+        assert numbers == list(range(1, len(numbers) + 1))
+    assert [s.name for s in result.steps] == ["Read", "Measure", "Look", "Mark"] and all(s.seconds >= 0 for s in result.steps)
+
+
+def test_the_page_shows_the_results_of_an_example():
+    from streamlit.testing.v1 import AppTest
+
+    page = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    page.selectbox[0].select("two-floors-clean.dxf").run()
+    assert not page.exception and not page.error and [t.label for t in page.tabs][-2:] == ["All rules", "All measurements"]

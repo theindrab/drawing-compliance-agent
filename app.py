@@ -5,6 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from drawing_check import cards
 from drawing_check.check import check, grouped, save
 from drawing_check.look import MODELS
 from drawing_check.models import load_rules
@@ -13,7 +14,6 @@ HERE = Path(__file__).parent
 rules = load_rules(HERE / "rules" / "delhi.yaml")
 by_id = {r.id: r for r in rules}
 SAMPLES = sorted(p.name for p in (HERE / "samples").iterdir() if p.suffix in (".dxf", ".pdf"))
-TITLES = {"fail": "Issues", "cannot_tell": "Could not be checked", "pass": "Passed"}
 WHO = {"local": "Free AI on this computer", "none": "No AI", "claude": "Claude (costs money)"}
 
 
@@ -28,16 +28,13 @@ def run(name: str, data: bytes, model: str):
         return result, save(result, report, name, rules).read_bytes()
 
 
-st.set_page_config(page_title="Drawing check", layout="wide")
-st.title("Drawing check")
-st.caption(
-    "Code finds every floor in the file and measures it. AI only looks at what code cannot measure. The rules come from the Unified Building Bye-Laws for Delhi 2016, and each one shows its page and exact words. Later changes are not included."
-)
+st.set_page_config(page_title="Drawing Compliance Agent", page_icon="📐", layout="wide")
+st.html(cards.STYLE)
+st.html(cards.hero(rules))
 upload = st.file_uploader("Your drawing. It can have many pages and many floors.", type=["dxf", "dwg", "pdf", "png", "jpg", "jpeg"])
 sample = None
 if not upload:  # nothing is checked until somebody picks a file, so an example can never be taken for your own drawing
-    with st.expander("No drawing at hand? Try a made-up example"):
-        sample = st.selectbox("Example", SAMPLES, index=None, placeholder="Choose an example")
+    sample = st.selectbox("No drawing at hand? Try a made-up example", SAMPLES, index=None, placeholder="Choose an example")
 if not (upload or sample):
     st.info("Add your drawing above. Nothing has been checked yet.")
     st.stop()
@@ -53,34 +50,52 @@ except (ValueError, OSError, ImportError) as error:
     st.error(f"Could not check {name}: {error}")
     st.stop()
 
-st.subheader(f"Your file: {name}" if upload else f"Made-up example: {name}")
-columns = st.columns(6)
-columns[0].metric("Floors or plans found", len(result.marked))
-for column, (status, title) in zip(columns[1:], TITLES.items()):
-    column.metric(title, sum(f.status == status for f in result.findings))
-columns[4].metric("Drawing mistakes", len(result.faults))
-columns[5].download_button(
-    "Download the PDF report", report, file_name=f"{Path(name).stem}-report.pdf", mime="application/pdf", type="primary"
-)
-if result.left_out:
-    with st.expander(f"In the file, but not checked ({len(result.left_out)})"):
-        st.write("\n".join(f"- {n}" for n in result.left_out))
+st.html(cards.summary(name, bool(upload), result))
+st.download_button("Download the PDF report", report, file_name=f"{Path(name).stem}-report.pdf", mime="application/pdf", type="primary")
+st.html('<div class="dc dc-h">How this drawing was checked</div>' + cards.steps(result.steps))
 
 red = lambda floor: sum(f.status == "fail" and f.page == floor for f in result.findings)
-for tab, (floor, image) in zip(st.tabs([f"{f} ({red(f)})" for f in result.marked]), result.marked.items()):
-    picture, details = tab.columns([3, 2])
-    picture.image(image, caption=floor)
+tabs = st.tabs([*(f"{f} ({red(f)})" for f in result.marked), "All rules", "All measurements"])
+for tab, (floor, image) in zip(tabs, result.marked.items()):
+    picture, details = tab.columns([5, 6], gap="medium")
+    picture.image(image, width="stretch")
+    picture.html(cards.LEGEND)
     if floor in result.notes:
-        details.info(result.notes[floor])
-    where = lambda f: f" Look at {', '.join(f.cells[:4])}." if f.cells else ""
-    for f in (f for f in result.findings if f.page == floor and f.status == "fail"):
-        rule = by_id[f.rule_id]
-        words = (f.quote or rule.quotes[0]).replace("*", r"\*")
-        details.error(f'**{f.rule_id}** {f.note}{where(f)}\n\n{rule.clause}, page {rule.page}: *"{words}"*')
-    for f in (f for f in result.faults if f.page == floor):
-        details.info(f"**{f.rule_id}** {f.note}{where(f)}\n\nA mistake in how the file was drawn. It breaks no law.")
+        picture.info(result.notes[floor])
+    issues = [
+        cards.alert(f, by_id[f.rule_id], result.crops.get(i))
+        for i, f in enumerate(result.findings)
+        if f.page == floor and f.status == "fail"
+    ]
+    issues += [cards.fault(f, result.fault_crops.get(i)) for i, f in enumerate(result.faults) if f.page == floor]
+    details.html(f'<div class="dc">{"".join(issues) or "No issues were found on this floor."}</div>')
     for status in ("cannot_tell", "pass"):
         chosen = [f for f in result.findings if f.page == floor and f.status == status]
         if chosen:
-            with details.expander(f"{TITLES[status]} ({len(chosen)})"):
-                st.markdown("\n".join(f"- **{ids}** {f.note}" for ids, f in grouped(chosen)))
+            with details.expander(f"{cards.TITLES[status]} ({len(chosen)})"):
+                st.html(cards.lines(grouped(chosen), status))
+
+with tabs[-2]:
+    st.html(cards.matrix(result, rules))
+    if result.left_out:
+        st.html('<div class="dc dc-h">In the file, but not checked</div>')
+        st.text("\n".join(result.left_out))
+with tabs[-1]:
+    sizes = [f for f in result.findings if f.value is not None]
+    table = [
+        {
+            "Floor": f.page,
+            "Rule": f.rule_id,
+            "What": f.what.replace("m2", "m²"),
+            "Measured": f.value,
+            "Needed": f.need,
+            "Unit": f.unit.replace("m2", "m²"),
+            "Spare": f.value - f.need,
+            "Result": cards.TITLES[f.status],
+        }
+        for f in sizes
+    ]
+    number = st.column_config.NumberColumn(format="%.2f")
+    st.dataframe(
+        table, width="stretch", hide_index=True, height="content", column_config=dict.fromkeys(("Measured", "Needed", "Spare"), number)
+    )

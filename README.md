@@ -11,7 +11,7 @@ It is a prototype. A qualified person must confirm every result.
 
 ## Demo
 
-![The web page after a check. Two floors were found, with six issues. A narrow toilet door is marked in red on the plan, next to the words of the law.](docs/page.png)
+![The web page after a check. Two floors were found, with six issues. Each issue has a number on the plan and a card with the measured size, the limit, the words of the law and how it was found.](docs/page.png)
 
 ```text
 $ python -m drawing_check samples/two-floors.dxf
@@ -55,6 +55,7 @@ flowchart LR
 | [`pdf.py`](drawing_check/pdf.py) | reads a PDF and works out its scale |
 | [`measure.py`](drawing_check/measure.py) | compares the sizes with the rules, no AI |
 | [`look.py`](drawing_check/look.py) | asks the vision model one yes or no question at a time |
+| [`cards.py`](drawing_check/cards.py) | draws the web page: numbered alerts, sizes against limits |
 | [`rules/delhi.yaml`](rules/delhi.yaml) | the rules, each with its page and exact words |
 
 ## Results

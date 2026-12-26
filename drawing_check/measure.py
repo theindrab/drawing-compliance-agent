@@ -55,7 +55,10 @@ def _quote(rule: Rule, need: float) -> str:
 def _judge(rule: Rule, value: float, what: str, box: Box | None, need: float | None = None) -> Finding:
     need = rule.min if need is None else need
     note = f"{what}: {value:.2f} {rule.unit}, needs {need:.2f} {rule.unit}."
-    return Finding(rule_id=rule.id, status="pass" if value >= need - TOLERANCE else "fail", note=note, box=box, quote=_quote(rule, need))
+    status = "pass" if value >= need - TOLERANCE else "fail"
+    return Finding(
+        rule_id=rule.id, status=status, note=note, box=box, quote=_quote(rule, need), what=what, value=value, need=need, unit=rule.unit
+    )
 
 
 # ---------- rooms ----------
@@ -227,6 +230,10 @@ def _openings(plan: Plan, rule: Rule | None) -> list[Finding]:
                     rule_id=rule.id,
                     status="fail",
                     box=room.box,
+                    what=f"{name}, largest possible window",
+                    value=room.windows * WINDOW_HEIGHT,
+                    need=need,
+                    unit="m2",
                     note=f"{name}: {room.area:.2f} m2 needs {need:.2f} m2 of window. "
                     f"The windows are {room.windows:.2f} m wide together, so they would have to be {high:.2f} m high. A normal room is only {WINDOW_HEIGHT} m high.",
                 )
@@ -274,7 +281,8 @@ def _front_unknown(plan: Plan, scale: float, rule: Rule, row, area: float, below
             side = max(SIDES, key=closer.get)
             extra = f" On the {side} side this floor comes {closer[side]:.2f} m closer to the edge than {below.title}."
     note = f"Front setback, plot of {area:.0f} m2: needs {row.front:.2f} m, and no side has that much. Free space: {sizes}.{extra}"
-    return Finding(rule_id=rule.id, status="fail", note=note, page=plan.title, quote=quote, box=_gaps(plan)[side][1])
+    widest = {"what": "Front setback, widest free side", "value": max(gaps.values()), "need": row.front, "unit": "m"}
+    return Finding(rule_id=rule.id, status="fail", note=note, page=plan.title, quote=quote, box=_gaps(plan)[side][1], **widest)
 
 
 def setbacks(plan: Plan, scale: float, rule: Rule, below: Plan | None = None) -> list[Finding]:

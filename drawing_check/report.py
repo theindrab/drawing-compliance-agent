@@ -108,7 +108,7 @@ def write_report(path: str | Path, name: str, rules: list[Rule], result) -> None
 
 def _issue(f: Finding, rule: Rule, crop: Image.Image | None, text) -> Table:
     left = [
-        text(f'<font color="{COLOURS["fail"]}"><b>{rule.id}</b></font> ({escape(rule.clause)})'),
+        text(f'<font color="{COLOURS["fail"]}"><b>{f.number}. {rule.id}</b></font> ({escape(rule.clause)})'),
         text(escape(rule.text)),
         text(f'<i>"{escape(f.quote or rule.quotes[0])}"</i> (page {rule.page} of the PDF)'),
         text(f"<b>{'Found by code' if f.by == 'code' else 'AI check'}:</b> {escape(f.note)}"),
@@ -123,7 +123,7 @@ def _issue(f: Finding, rule: Rule, crop: Image.Image | None, text) -> Table:
 def _lines(items: list[tuple[str, Finding]], colour: str, text, small) -> Table:
     rows = [
         [
-            text(f"<b>{ids}</b>", small),
+            text(f"<b>{f'{f.number}. ' if f.number else ''}{ids}</b>", small),
             text(escape(f.note) + (" (AI check)" if f.by == "ai" else ""), small),
             text(", ".join(f.cells[:3]), small),
         ]

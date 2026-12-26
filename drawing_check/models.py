@@ -74,6 +74,11 @@ class Finding(BaseModel):
     box: Box | None = None  # where it is, in the drawing's own units
     quote: str = ""  # the words of the document that give this limit
     cells: list[str] = []  # where it is on the grid, such as F4
+    what: str = ""  # what was measured, such as "Kitchen door"
+    value: float | None = None  # the measured size, and the least it may be
+    need: float | None = None
+    unit: str = ""
+    number: int = 0  # the number of an issue on its floor. The same number is on the picture
 
 
 def load_rules(path: str | Path) -> list[Rule]:
